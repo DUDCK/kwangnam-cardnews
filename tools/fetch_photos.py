@@ -8,9 +8,17 @@ import numpy as np, cv2
 
 UA = "KwangnamCardNews/1.0 (instagram card news; contact via github.com/DUDCK)"
 API = "https://commons.wikimedia.org/w/api.php"
-QUERIES = ["Seoul skyline", "Gangnam skyscraper", "Teheran-ro", "Yeouido building",
-           "Seoul office building", "Seoul night city", "Jongno building", "Seoul skyscraper",
-           "Lotte World Tower", "Seoul apartment complex", "Seoul street building"]
+# category -> search queries. Categories match card topics:
+#   apartment(시세·전세·청약), commercial(상가·빌딩·경매), office(오피스·업무지구),
+#   construction(재건축·재개발·공급), skyline(표지·정책·대출 등 일반)
+CATEGORIES = {
+    "apartment": ["Seoul apartment complex", "Korean apartment buildings", "apartment Gangnam Seoul", "Jamsil apartments"],
+    "commercial": ["Seoul shopping street", "Myeongdong street buildings", "Garosu-gil", "Seoul commercial building"],
+    "office": ["Teheran-ro", "Yeouido building", "Seoul office building", "Gwanghwamun office"],
+    "construction": ["Seoul construction site", "apartment construction Korea", "tower crane Seoul"],
+    "skyline": ["Seoul skyline", "Seoul night city", "Lotte World Tower", "Han River Seoul"],
+}
+QUERIES = [(c, q) for c, qs in CATEGORIES.items() for q in qs]
 OK_LICENSES = ("public domain", "cc0", "pd")
 
 
@@ -56,7 +64,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     cpath = os.path.join(out, "credits.json")
     credits = json.load(open(cpath)) if os.path.exists(cpath) else {}
-    for q in QUERIES:
+    only = sys.argv[4].split(',') if len(sys.argv) > 4 else None
+    for cat, q in QUERIES:
+        if only and cat not in only:
+            continue
         if len(credits) >= want:
             break
         time.sleep(4)
@@ -74,6 +85,9 @@ def main():
                 continue
             if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 1200 or ii.get("height", 0) < 900:
                 continue
+            t = p["title"].lower()
+            if not any(k in t for k in ("seoul", "korea", "gangnam", "yeouido", "jamsil", "busan", "incheon", "서울")):
+                continue
             pid = str(p["pageid"])
             if pid in credits:
                 continue
@@ -85,7 +99,7 @@ def main():
                 continue
             cv2.imwrite(os.path.join(out, pid + ".jpg"), bw, [cv2.IMWRITE_JPEG_QUALITY, 90])
             credits[pid] = {"title": p["title"], "license": meta.get("LicenseShortName", {}).get("value"),
-                            "url": ii.get("descriptionurl"), "query": q}
+                            "url": ii.get("descriptionurl"), "query": q, "category": cat}
             print("ok", p["title"], "|", credits[pid]["license"], flush=True)
             json.dump(credits, open(cpath, "w"), ensure_ascii=False, indent=1)
             time.sleep(2)
