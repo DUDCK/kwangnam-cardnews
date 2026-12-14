@@ -1,6 +1,6 @@
 """Download public-domain / CC0 city photos from Wikimedia Commons and make B/W 1080x1350 backgrounds.
 
-usage: python3 fetch_photos.py OUT_DIR [max_per_query]
+usage: python3 fetch_photos.py OUT_DIR [per_query] [add_new] [categories,comma,separated]
 Writes OUT_DIR/<pageid>.jpg plus OUT_DIR/credits.json (title, license, source url).
 """
 import json, os, sys, time, urllib.parse, urllib.request, urllib.error
@@ -60,10 +60,11 @@ def to_bw(buf):
 
 def main():
     out = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 20
-    want = int(sys.argv[3]) if len(sys.argv) > 3 else 999
+    add = int(sys.argv[3]) if len(sys.argv) > 3 else 999
     os.makedirs(out, exist_ok=True)
     cpath = os.path.join(out, "credits.json")
     credits = json.load(open(cpath)) if os.path.exists(cpath) else {}
+    want = len(credits) + add
     only = sys.argv[4].split(',') if len(sys.argv) > 4 else None
     for cat, q in QUERIES:
         if only and cat not in only:
