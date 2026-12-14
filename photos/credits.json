@@ -1,37 +1,51 @@
 {
- "2224867": {
-  "title": "File:Tehran Road post, Seoul, Korea.jpg",
-  "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Tehran_Road_post,_Seoul,_Korea.jpg",
-  "query": "Teheran-ro",
-  "category": "office"
- },
- "83591142": {
-  "title": "File:Han River Seoul skyline Pixabay 1214950.jpg",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Han_River_Seoul_skyline_Pixabay_1214950.jpg",
-  "query": "Seoul skyline",
-  "category": "skyline"
- },
- "106106919": {
-  "title": "File:Seoul Skyline Night 2018.jpg",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Seoul_Skyline_Night_2018.jpg",
-  "query": "Seoul skyline",
-  "category": "skyline"
- },
- "179582790": {
-  "title": "File:Seoul CBD along Jongro near Gwanghwamun post office.jpg",
-  "license": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Seoul_CBD_along_Jongro_near_Gwanghwamun_post_office.jpg",
-  "query": "Seoul office building",
-  "category": "office"
- },
- "116755674": {
-  "title": "File:Chimney of old apartment complex in South Korea.jpg",
-  "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Chimney_of_old_apartment_complex_in_South_Korea.jpg",
-  "query": "Korean apartment buildings",
-  "category": "apartment"
- }
+  "2224867": {
+    "title": "File:Tehran Road post, Seoul, Korea.jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Tehran_Road_post,_Seoul,_Korea.jpg",
+    "query": "Teheran-ro",
+    "category": "office"
+  },
+  "83591142": {
+    "title": "File:Han River Seoul skyline Pixabay 1214950.jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Han_River_Seoul_skyline_Pixabay_1214950.jpg",
+    "query": "Seoul skyline",
+    "category": "skyline"
+  },
+  "106106919": {
+    "title": "File:Seoul Skyline Night 2018.jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Seoul_Skyline_Night_2018.jpg",
+    "query": "Seoul skyline",
+    "category": "skyline"
+  },
+  "179582790": {
+    "title": "File:Seoul CBD along Jongro near Gwanghwamun post office.jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Seoul_CBD_along_Jongro_near_Gwanghwamun_post_office.jpg",
+    "query": "Seoul office building",
+    "category": "office"
+  },
+  "116755674": {
+    "title": "File:Chimney of old apartment complex in South Korea.jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Chimney_of_old_apartment_complex_in_South_Korea.jpg",
+    "query": "Korean apartment buildings",
+    "category": "apartment"
+  },
+  "17692134": {
+    "title": "File:Building in Seoul - DSC00438.JPG",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Building_in_Seoul_-_DSC00438.JPG",
+    "query": "Seoul commercial building",
+    "category": "commercial"
+  },
+  "17692125": {
+    "title": "File:Cloth Shop \"Olivethey\" in Gangnam Seoul - DSC00435.jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cloth_Shop_%22Olivethey%22_in_Gangnam_Seoul_-_DSC00435.jpg",
+    "query": "Seoul commercial building",
+    "category": "commercial"
+  }
 }
