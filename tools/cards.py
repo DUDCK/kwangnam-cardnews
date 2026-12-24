@@ -75,7 +75,7 @@ def bg_image(path, scrim=True):
     return Image.fromarray(np.clip(im, 0, 255).astype(np.uint8))
 
 
-def issue_card(bg, n, total, tag, date_label, title1, title2, sub1, sub2):
+def issue_card(bg, n, total, tag, date_label, title1, title2, sub1, sub2, note=None):
     img = bg_image(bg)
     d = ImageDraw.Draw(img)
     # top bar: tag pill, date, page
@@ -98,6 +98,8 @@ def issue_card(bg, n, total, tag, date_label, title1, title2, sub1, sub2):
     mixed_line(img, 771, sub1)
     mixed_line(img, 825, sub2)
     swipe(img, 1208)
+    if note:
+        ImageDraw.Draw(img).text((58, 1208), note, font=font("Regular", 22), fill=(185, 185, 185), anchor="lm")
     footer(img)
     return img
 
@@ -110,7 +112,7 @@ def footer(img):
     d.text((1022, 1305), "빌딩 매입·매각 상담 DM 또는 02-511-8177", font=fb, fill=DARK, anchor="rm")
 
 
-def cover(bg, logo, date_label, items):
+def cover(bg, logo, date_label, items, t1="오늘의", t2="부동산 이슈 5"):
     img = bg_image(bg)
     lg = logo.resize((122, int(logo.height * 122 / logo.width)), Image.LANCZOS)
     img.paste(lg, (540 - lg.width // 2, 73), lg)
@@ -120,8 +122,8 @@ def cover(bg, logo, date_label, items):
     d.rounded_rectangle([65, 347, 65 + pw + 64, 428], radius=40, fill=YEL)
     d.text((65 + 32, 388), date_label, font=fp, fill=DARK, anchor="lm")
     fT = font("Black", 138)
-    shadow_text(img, (62, 525), "오늘의", fT, YEL, anchor="lm", blur=8, alpha=200)
-    shadow_text(img, (62, 668), "부동산 이슈 5", fT, YEL, anchor="lm", blur=8, alpha=200)
+    shadow_text(img, (62, 525), t1, fT, YEL, anchor="lm", blur=8, alpha=200)
+    shadow_text(img, (62, 668), t2, fT, YEL, anchor="lm", blur=8, alpha=200)
     d = ImageDraw.Draw(img)
     y0, rh = 754, 89
     fn, fi = font("Bold", 38), font("Bold", 38)
@@ -141,7 +143,7 @@ if __name__ == "__main__":
     out = sys.argv[2]
     logo = logo_from_card(spec["logo_src"])
     logo.save(f"{out}/logo.png")
-    cover(spec["cover_bg"], logo, spec["date_label"], [i["list"] for i in spec["issues"]]).save(f"{out}/01.png")
+    cover(spec["cover_bg"], logo, spec["date_label"], [i["list"] for i in spec["issues"]], spec.get("cover_t1", "오늘의"), spec.get("cover_t2", "부동산 이슈 5")).save(f"{out}/01.png")
     for k, it in enumerate(spec["issues"], 1):
         issue_card(it["bg"], k, len(spec["issues"]), it["tag"], spec["date_label"], it["t1"], it["t2"],
-                   [tuple(p) for p in it["s1"]], [tuple(p) for p in it["s2"]]).save(f"{out}/{k + 1:02d}.png")
+                   [tuple(p) for p in it["s1"]], [tuple(p) for p in it["s2"]], spec.get("note")).save(f"{out}/{k + 1:02d}.png")
