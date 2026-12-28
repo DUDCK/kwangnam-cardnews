@@ -89,7 +89,10 @@ def issue_card(bg, n, total, tag, date_label, title1, title2, sub1, sub2, note=N
     d.ellipse([502, 379, 578, 455], fill=YEL)
     d.text((540, 417), str(n), font=font("Bold", 40), fill=DARK, anchor="mm")
     # title
-    fT = font("Black", 92)
+    size = 92
+    while size > 64 and max(ImageDraw.Draw(img).textlength(t, font=font("Black", size)) for t in (title1, title2)) > 900:
+        size -= 2
+    fT = font("Black", size)
     shadow_text(img, (540, 541), title1, fT, WHITE, anchor="mm", blur=7, alpha=190)
     shadow_text(img, (540, 650), title2, fT, WHITE, anchor="mm", blur=7, alpha=190)
     d = ImageDraw.Draw(img)
